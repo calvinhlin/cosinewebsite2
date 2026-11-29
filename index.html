@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosine | Replacing the flame in industrial heat</title>
+  <meta name="description" content="Industry still runs on fire. Cosine replaces combustion with clean electricity, using electrified reactors that heat industrial chemistry directly and efficiently." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cosinecorp.tech/" />
+  <meta property="og:title" content="Cosine | Replacing the flame in industrial heat" />
+  <meta property="og:description" content="Industry still runs on fire. Cosine replaces combustion with clean electricity." />
+  <meta property="og:image" content="https://cosinecorp.tech/assets/img/news/mitcep.jpg" />
+  <link rel="icon" type="image/png" href="/assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <a class="announce" href="#news">Winner of the 2026 MIT Climate &amp; Energy Prize <span class="arrow">&rarr;</span></a>
+    <div class="nav-shell">
+      <nav class="nav-bar" aria-label="Main">
+        <a href="/" class="nav-logo" aria-label="Cosine home">
+          <img src="/assets/img/logo.png" alt="Cosine" />
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#problem">The Problem</a></li>
+          <li><a href="#solution">Our Solution</a></li>
+          <li><a href="#applications">Applications</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="/team/">Team</a></li>
+          <li><a href="#contact" class="btn btn-primary">Get in Touch</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-tag"><i></i>Electrified industrial heat</div>
+      <h1>Industry still<br />runs on <span class="fire">fire.</span></h1>
+      <p class="hero-sub">
+        Making the fuels, chemicals, and materials the world depends on takes
+        extreme heat, and most of it still comes from burning fossil fuels.
+        <strong>Cosine replaces the flame with clean electricity.</strong>
+      </p>
+      <div class="hero-actions">
+        <a href="#problem" class="btn btn-primary">
+          See the problem
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#solution" class="btn btn-ghost-light">How we fix it</a>
+      </div>
+    </div>
+
+    <!-- cosine wave drawn left to right, with molecules riding it (path built in main.js) -->
+    <div class="hero-wave" id="heroWave" aria-hidden="true">
+      <div class="wave-stage">
+        <div class="wave-clip">
+          <svg viewBox="0 20 1440 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path id="waveGlow" stroke="#3ddc84" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.14" />
+            <path id="waveLine" stroke="#3ddc84" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <svg class="wave-mols" viewBox="0 20 1440 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="molecule" transform="translate(90, 48) scale(2.1)">
+            <line x1="-3" y1="-1.7" x2="3" y2="-1.7" stroke="#7fd8a0" stroke-width="1.1" />
+            <line x1="-3" y1="1.7" x2="3" y2="1.7" stroke="#7fd8a0" stroke-width="1.1" />
+            <circle cx="-7" cy="0" r="4" fill="#3ddc84" />
+            <circle cx="7" cy="0" r="4" fill="#3ddc84" />
+          </g>
+          <g class="molecule" transform="translate(630, 148) scale(2.1)">
+            <line x1="0" y1="0" x2="-8" y2="-6.5" stroke="#7fd8a0" stroke-width="1.4" />
+            <line x1="0" y1="0" x2="8" y2="-6.5" stroke="#7fd8a0" stroke-width="1.4" />
+            <circle cx="0" cy="0" r="4.2" fill="#3ddc84" />
+            <circle cx="-8" cy="-6.5" r="2.8" fill="#06301c" stroke="#7fd8a0" stroke-width="1.4" />
+            <circle cx="8" cy="-6.5" r="2.8" fill="#06301c" stroke="#7fd8a0" stroke-width="1.4" />
+          </g>
+          <g class="molecule" transform="translate(1170, 48) scale(2.1)">
+            <line x1="-9.5" y1="-1.6" x2="-4" y2="-1.6" stroke="#7fd8a0" stroke-width="1.1" />
+            <line x1="-9.5" y1="1.6" x2="-4" y2="1.6" stroke="#7fd8a0" stroke-width="1.1" />
+            <line x1="4" y1="-1.6" x2="9.5" y2="-1.6" stroke="#7fd8a0" stroke-width="1.1" />
+            <line x1="4" y1="1.6" x2="9.5" y2="1.6" stroke="#7fd8a0" stroke-width="1.1" />
+            <circle cx="-12.5" cy="0" r="3.2" fill="#06301c" stroke="#7fd8a0" stroke-width="1.4" />
+            <circle cx="0" cy="0" r="3.8" fill="#3ddc84" />
+            <circle cx="12.5" cy="0" r="3.2" fill="#06301c" stroke="#7fd8a0" stroke-width="1.4" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE PROBLEM ================= -->
+  <section class="problem" id="problem">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow ember">The Problem</span>
+        <h2>Heat is industry's biggest climate problem.</h2>
+        <p>
+          Nearly everything modern life is built on, from fuels and fertilizers to
+          plastics and steel, is made with intense heat. Today that heat comes from
+          combustion: fossil fuels burned on site, around the clock.
+        </p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card reveal">
+          <div class="num">2/3</div>
+          <p>of all the energy industry uses goes to making heat.</p>
+        </div>
+        <div class="stat-card reveal d1">
+          <div class="num">~1/5</div>
+          <p>of the energy the entire world consumes is industrial heat.</p>
+        </div>
+        <div class="stat-card reveal d2">
+          <div class="num">~<span data-count="10">10</span>%</div>
+          <p>of global emissions come from burning fuel to make that heat.</p>
+        </div>
+      </div>
+      <p class="sources reveal">
+        Sources:
+        <a href="https://www.iea.org/commentaries/clean-and-efficient-heat-for-industry" target="_blank" rel="noopener">International Energy Agency, Clean and efficient heat for industry</a>;
+        <a href="https://www.energypolicy.columbia.edu/publications/low-carbon-heat-solutions-heavy-industry-sources-options-and-costs-today" target="_blank" rel="noopener">Columbia Center on Global Energy Policy, Low-Carbon Heat Solutions for Heavy Industry</a>.
+      </p>
+
+      <h3 class="sub-head reveal">Why it has been so hard to fix</h3>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0z"/></svg>
+          </div>
+          <h3>It takes extreme heat</h3>
+          <p>
+            Core industrial reactions run at 1,000°C and beyond. That is far past
+            the reach of heat pumps and hard for conventional electric heating to
+            deliver at scale.
+          </p>
+        </div>
+        <div class="why-card reveal d1">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+          </div>
+          <h3>Furnaces waste energy</h3>
+          <p>
+            Fired furnaces heat from the outside in, so a large share of the
+            energy never reaches the reaction it was burned for.
+          </p>
+        </div>
+        <div class="why-card reveal d2">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M17 18h1M12 18h1M7 18h1"/></svg>
+          </div>
+          <h3>Plants are built to burn</h3>
+          <p>
+            Today's plants are massive, custom, and slow to change. Every new
+            furnace locks in decades of emissions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OUR SOLUTION ================= -->
+  <section class="solution on-dark" id="solution">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Our Solution</span>
+        <h2>Take away the flame. Keep the heat.</h2>
+        <p>
+          Think of an induction stove, built for industrial chemistry. Instead of
+          burning fuel, Cosine's reactor uses magnetic fields to create heat
+          directly inside the reactor, right where the reaction happens. All you
+          have to do is plug it in.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></svg>
+          </div>
+          <span class="n">01</span>
+          <h3>Plug in</h3>
+          <p>
+            Our power electronics take clean electricity from the grid or
+            renewables and shape it into exactly the power the reactor needs.
+          </p>
+        </div>
+        <div class="step reveal d1">
+          <div class="icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></svg>
+          </div>
+          <span class="n">02</span>
+          <h3>Heat directly</h3>
+          <p>
+            Magnetic induction heats the reaction evenly, to 1,000°C and beyond.
+            No flame, no exhaust, no heat lost on the way in.
+          </p>
+        </div>
+        <div class="step reveal d2">
+          <div class="icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+          </div>
+          <span class="n">03</span>
+          <h3>Scale up</h3>
+          <p>
+            Units are modular. Grow from a pilot to a full plant by adding
+            identical modules, with no redesign in between.
+          </p>
+        </div>
+      </div>
+
+      <div class="compare">
+        <div class="compare-card old reveal">
+          <h3>
+            <span class="badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            </span>
+            Combustion today
+          </h3>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Burns fossil fuel on site</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Heats from the outside in</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Slow to start up and adjust</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Large, custom-built furnaces</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Emits CO₂ every hour it runs</li>
+          </ul>
+        </div>
+        <div class="compare-card new reveal d1">
+          <h3>
+            <span class="badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            With Cosine
+          </h3>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Runs on clean electricity</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Heats right where the reaction happens</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Software controlled, with rapid startup and turndown</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Compact, modular units</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Zero onsite combustion emissions</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric reveal">
+          <div class="num">&gt;<span data-count="95">95</span><em>%</em></div>
+          <div class="label">Wall-to-heat conversion efficiency</div>
+        </div>
+        <div class="metric reveal d1">
+          <div class="num"><span data-count="1000">1,000</span><em>°C+</em></div>
+          <div class="label">Process temperatures, precisely controlled</div>
+        </div>
+        <div class="metric reveal d2">
+          <div class="num">Zero<em>.</em></div>
+          <div class="label">Onsite combustion emissions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APPLICATIONS ================= -->
+  <section class="apps" id="applications">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Applications</span>
+        <h2>Built for the hardest-to-electrify processes.</h2>
+        <p>
+          High-temperature chemistry sits at the core of the industries that are
+          hardest to decarbonize. That is exactly where we start.
+        </p>
+      </div>
+      <div class="apps-grid">
+        <div class="app reveal">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v6L4 20a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 20 20L14 8V2"/><path d="M7 2h10"/></svg>
+          </div>
+          <h3>Chemical Processing</h3>
+          <p>Electrified reforming, cracking, and synthesis for the chemical industry's highest-temperature steps.</p>
+        </div>
+        <div class="app reveal d1">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10.2V14"/><path d="M12 2v3"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.4 20A11.6 11.6 0 0 0 21 14l-8.2-3.6a2 2 0 0 0-1.6 0L3 14a11.6 11.6 0 0 0 1.6 6"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+          </div>
+          <h3>Sustainable Fuels</h3>
+          <p>Thermochemical conversion routes for synthetic and sustainable fuel production at industrial scale.</p>
+        </div>
+        <div class="app reveal d2">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="1.5" y="18" font-family="'Outfit','Inter',sans-serif" font-size="16" font-weight="700" letter-spacing="-0.5">H</text><text x="12.5" y="21" font-family="'Outfit','Inter',sans-serif" font-size="9.5" font-weight="700">2</text></svg>
+          </div>
+          <h3>Clean Hydrogen</h3>
+          <p>Efficient, flexible hydrogen production pathways powered entirely by low-carbon electricity.</p>
+        </div>
+        <div class="app reveal d3">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+          </div>
+          <h3>Process Heat</h3>
+          <p>Drop-in electric heat for industrial operations ready to move beyond fired heaters and boilers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEWS ================= -->
+  <section class="news" id="news">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">News</span>
+        <h2>In the news.</h2>
+      </div>
+      <div class="news-slider reveal">
+        <div class="news-carousel">
+          <div class="news-track" id="newsTrack">
+            <!-- Headline: MIT Climate & Energy Prize -->
+            <article class="news-slide">
+              <div class="news-photo">
+                <img src="/assets/img/news/mitcep.jpg" alt="The Cosine team holding the $100,000 MIT Climate & Energy Prize check at Greentown Labs" />
+              </div>
+              <div class="news-body">
+                <div class="news-date">April 2026</div>
+                <h3>$100,000 MIT Climate &amp; Energy Prize</h3>
+                <p>
+                  Cosine was named the 2026 Grand Final Winner of the MIT Climate &amp;
+                  Energy Prize, taking home the $100,000 grand prize. The award,
+                  presented at Greentown Labs, recognizes our electrified thermochemical
+                  reactor platform and its potential to decarbonize industrial heat.
+                  Thank you to all the sponsors and organizers of the MIT Climate &amp;
+                  Energy Prize for making this possible.
+                </p>
+              </div>
+            </article>
+            <!-- NSF SBIR Phase I -->
+            <article class="news-slide">
+              <div class="news-photo is-logo">
+                <img src="/assets/img/sponsors/nsf.png" alt="National Science Foundation America's Seed Fund (SBIR / STTR) logo" />
+              </div>
+              <div class="news-body">
+                <div class="news-date">October 2025</div>
+                <h3>NSF SBIR Phase I Award</h3>
+                <p>
+                  Cosine was awarded a Phase I Small Business Innovation Research (SBIR)
+                  grant from the U.S. National Science Foundation. This non-dilutive
+                  funding backs the research and development of our electrified
+                  thermochemical reactor and high-efficiency power electronics as we
+                  work toward decarbonizing industrial heat.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="news-dots" id="newsDots">
+          <button class="news-dot is-active" type="button" aria-label="Show the MIT Climate and Energy Prize story"></button>
+          <button class="news-dot" type="button" aria-label="Show the NSF SBIR Phase I story"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SPONSORS ================= -->
+  <section class="sponsors" aria-label="Supporters">
+    <div class="wrap">
+      <p class="sponsors-title reveal">Supported by</p>
+      <div class="sponsors-grid">
+        <div class="sponsor sponsor-nsf reveal">
+          <img src="/assets/img/sponsors/nsf.png" alt="NSF America's Seed Fund, SBIR and STTR" />
+        </div>
+        <div class="sponsor sponsor-mit reveal d1">
+          <img src="/assets/img/sponsors/mitcep.png" alt="MIT Climate and Energy Prize" />
+        </div>
+        <div class="sponsor sponsor-doerr reveal d2">
+          <img src="/assets/img/sponsors/stanfordschoolofsustainability.jpg" alt="Stanford Doerr School of Sustainability" />
+        </div>
+        <div class="sponsor sponsor-hit reveal d3">
+          <img src="/assets/img/sponsors/stanfordhighimpact.png" alt="Stanford High Impact Technology Fund" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <div class="contact-intro reveal">
+        <span class="eyebrow">Get in Touch</span>
+        <h2>Ready to take the flame out of your process?</h2>
+        <p>
+          Tell us about your operation and what you're looking to electrify. We
+          partner with industrial operators, developers, investors, and researchers
+          to deploy electrified thermochemical systems.
+        </p>
+        <ul class="contact-alt">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <a href="mailto:calvin@cosine-energy.com">calvin@cosine-energy.com</a>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            <a href="https://www.linkedin.com/company/cosine-energy/" target="_blank" rel="noopener">LinkedIn</a>
+          </li>
+        </ul>
+      </div>
+
+      <form class="contact-form reveal d1" id="contactForm"
+            action="https://formsubmit.co/calvin@cosine-energy.com" method="POST">
+        <!-- FormSubmit configuration -->
+        <input type="hidden" name="_subject" value="New inquiry from cosinecorp.tech" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" value="https://cosinecorp.tech/thanks/" />
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="field-row">
+          <label class="field">
+            <span>Name</span>
+            <input type="text" name="Name" required placeholder="Jane Doe" />
+          </label>
+          <label class="field">
+            <span>Work email</span>
+            <input type="email" name="Email" required placeholder="jane@company.com" />
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Company</span>
+            <input type="text" name="Company" required placeholder="Acme Industrial" />
+          </label>
+          <label class="field">
+            <span>Role <em>(optional)</em></span>
+            <input type="text" name="Role" placeholder="Head of Operations" />
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>I'm reaching out about</span>
+            <select name="Inquiry type">
+              <option>Partnership or pilot project</option>
+              <option>Investment</option>
+              <option>Careers</option>
+              <option>Press &amp; media</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Application of interest</span>
+            <select name="Application of interest">
+              <option>Not sure yet</option>
+              <option>Chemical processing</option>
+              <option>Sustainable fuels</option>
+              <option>Clean hydrogen</option>
+              <option>Process heat</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>How can we help?</span>
+          <textarea name="Message" rows="4" required placeholder="Tell us about your process: target temperatures, pressures, throughput, timeline, and what you're hoping to electrify."></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary form-submit">
+          Send message
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div>
+          <div class="wordmark">co<span class="s">s</span>ine</div>
+          <p class="tagline">Replacing the flame in industrial heat with clean electricity.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#problem">The Problem</a></li>
+              <li><a href="#solution">Our Solution</a></li>
+              <li><a href="#applications">Applications</a></li>
+              <li><a href="#news">News</a></li>
+              <li><a href="/team/">Team</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:calvin@cosine-energy.com">calvin@cosine-energy.com</a></li>
+              <li>
+                <a href="https://www.linkedin.com/company/cosine-energy/" target="_blank" rel="noopener" class="social-link" aria-label="Cosine on LinkedIn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Cosine. All rights reserved.</span>
+        <span>Clean electrons. Better chemistry.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
