@@ -15,6 +15,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/style.css" />
+  <!-- three.js for the reactor viewer; fetched only when that section is near -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
 
@@ -32,6 +41,7 @@
         <ul class="nav-links" id="navLinks">
           <li><a href="#problem">The Problem</a></li>
           <li><a href="#solution">Our Solution</a></li>
+          <li><a href="#technology">Technology</a></li>
           <li><a href="#applications">Applications</a></li>
           <li><a href="#news">News</a></li>
           <li><a href="/team/">Team</a></li>
@@ -254,7 +264,7 @@
       <div class="metrics">
         <div class="metric reveal">
           <div class="num">&gt;<span data-count="95">95</span><em>%</em></div>
-          <div class="label">Wall-to-heat conversion efficiency</div>
+          <div class="label">Wall-to-heat efficiency, design target at 1 MW</div>
         </div>
         <div class="metric reveal d1">
           <div class="num"><span data-count="1000">1,000</span><em>°C+</em></div>
@@ -263,6 +273,159 @@
         <div class="metric reveal d2">
           <div class="num">Zero<em>.</em></div>
           <div class="label">Onsite combustion emissions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TECHNOLOGY ================= -->
+  <section class="tech" id="technology">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Technology</span>
+        <h2>Inside the reactor.</h2>
+        <p>
+          Most plants heat their processes secondhand: burning fuel heats steam or
+          hot oil, which then heats the process, and energy is lost at every step.
+          Cosine makes the heat right where the process needs it. Induction
+          coils heat a whole bundle of tubes at once, with no flame and no
+          electrical contacts.
+        </p>
+      </div>
+
+      <div class="reactor reveal">
+        <!-- 3D exploded view, built in assets/js/reactor.js -->
+        <div class="reactor-stage" id="reactorStage">
+          <div class="reactor-canvas" role="img"
+               aria-label="3D model of Cosine's multitubular induction reactor coming apart to show its parts: inlet and outlet heads, tube sheets, a hexagonal tube bundle, thermal insulation, and four induction coils. Each coil is a separate heating zone, and the power in the four zones changes over time."></div>
+          <div class="reactor-callouts" aria-hidden="true"></div>
+          <p class="reactor-status">Loading 3D model…</p>
+          <!-- live power level of each coil zone, driven by reactor.js -->
+          <div class="zone-panel" aria-hidden="true">
+            <span class="zone-title">Axial dynamic control</span>
+            <div class="zone-bars">
+              <span class="zone"><span class="zone-bar"><i></i></span>Z1</span>
+              <span class="zone"><span class="zone-bar"><i></i></span>Z2</span>
+              <span class="zone"><span class="zone-bar"><i></i></span>Z3</span>
+              <span class="zone"><span class="zone-bar"><i></i></span>Z4</span>
+            </div>
+            <span class="zone-caption">Power in each coil zone</span>
+          </div>
+          <div class="reactor-ui">
+            <button type="button" class="reactor-toggle" id="reactorToggle">Explode</button>
+            <span class="reactor-hint">Drag to rotate</span>
+          </div>
+        </div>
+
+        <div class="reactor-parts">
+          <ol class="parts-list">
+            <li>
+              <button type="button" class="part" data-part="heads">
+                <span class="n">1</span>
+                <span>
+                  <strong>Inlet and outlet heads</strong>
+                  <span class="d">Spread the process fluid evenly across every tube, then collect it on the way out.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="part" data-part="sheets">
+                <span class="n">2</span>
+                <span>
+                  <strong>Tube sheets</strong>
+                  <span class="d">The tubes are welded into a plate at each end, sealing the flow path so the reactor can run at pressure.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="part" data-part="tubes">
+                <span class="n">3</span>
+                <span>
+                  <strong>Tube bundle</strong>
+                  <span class="d">A hexagonal bundle of tubes carries the process fluid. The tubes are the heating element: the magnetic field heats their walls directly and evenly.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="part" data-part="insulation">
+                <span class="n">4</span>
+                <span>
+                  <strong>Thermal insulation</strong>
+                  <span class="d">Keeps the heat in the tubes and away from the coils.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="part" data-part="coil">
+                <span class="n">5</span>
+                <span>
+                  <strong>Induction coils</strong>
+                  <span class="d">Four coils in a row heat every tube without touching them. Each coil is its own zone with its own power, so the temperature profile along the reactor can be set and changed while it runs.</span>
+                </span>
+              </button>
+            </li>
+          </ol>
+          <p class="parts-note">
+            Driven by Cosine's SiC-based power electronics, which power each
+            zone on its own and track coil resonance to deliver that power at
+            high efficiency.
+          </p>
+          <p class="model-note">Illustrative model. Tube count and proportions vary with unit size.</p>
+        </div>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar reveal">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+          </div>
+          <h3>Modular</h3>
+          <p>
+            Fewer, smaller reactors for the same throughput. Capacity grows by
+            adding tubes and inverter cabinets, not by custom engineering.
+          </p>
+        </div>
+        <div class="pillar reveal d1">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v6L4 20a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 20 20L14 8V2"/><path d="M7 2h10"/></svg>
+          </div>
+          <h3>Generalizable</h3>
+          <p>
+            Works with gas or liquid phase processes, at atmospheric pressure or
+            under pressure.
+          </p>
+        </div>
+        <div class="pillar reveal d2">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg>
+          </div>
+          <h3>Axial temperature control</h3>
+          <p>
+            Heat becomes a dial. Separately powered coil zones shape the
+            temperature profile along the tube, and can retune it on the fly,
+            to remove pre- and post-heaters and improve selectivity.
+          </p>
+        </div>
+      </div>
+
+      <div class="proof">
+        <div class="proof-card now reveal">
+          <div class="proof-label">Validated today · 5 kW subpilot</div>
+          <div class="proof-stats">
+            <div class="proof-stat"><div class="v">5 kW</div><div class="l">subpilot power</div></div>
+            <div class="proof-stat"><div class="v">7 tubes</div><div class="l">heated by a single coil</div></div>
+            <div class="proof-stat"><div class="v">~85%</div><div class="l">wall-to-heat efficiency</div></div>
+            <div class="proof-stat"><div class="v">&lt;0.3 °C</div><div class="l">tube-to-tube temperature spread</div></div>
+          </div>
+        </div>
+        <div class="proof-card target reveal d1">
+          <div class="proof-label">Design targets · 1 MW unit</div>
+          <div class="proof-stats">
+            <div class="proof-stat"><div class="v">≥96%</div><div class="l">wall-to-heat efficiency</div></div>
+            <div class="proof-stat"><div class="v">&gt;1 MW/m³</div><div class="l">power density</div></div>
+            <div class="proof-stat"><div class="v">75%</div><div class="l">smaller footprint</div></div>
+            <div class="proof-stat"><div class="v">Zero</div><div class="l">scope 1 emissions</div></div>
+          </div>
         </div>
       </div>
     </div>
@@ -489,6 +652,7 @@
             <ul>
               <li><a href="#problem">The Problem</a></li>
               <li><a href="#solution">Our Solution</a></li>
+              <li><a href="#technology">Technology</a></li>
               <li><a href="#applications">Applications</a></li>
               <li><a href="#news">News</a></li>
               <li><a href="/team/">Team</a></li>
@@ -515,5 +679,6 @@
   </footer>
 
   <script src="/assets/js/main.js"></script>
+  <script type="module" src="/assets/js/reactor.js"></script>
 </body>
 </html>

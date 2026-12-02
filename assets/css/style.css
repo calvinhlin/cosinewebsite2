@@ -527,6 +527,327 @@ section { padding: 120px 0; scroll-margin-top: 50px; }
 .metric .label { margin-top: 10px; color: rgba(255, 255, 255, 0.72); font-size: 15.5px; }
 
 /* ============================================================
+   TECHNOLOGY: exploded reactor view
+   ============================================================ */
+.reactor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+}
+.reactor-stage {
+  position: relative;
+  height: clamp(440px, 66vh, 600px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(6, 48, 28, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 48, 28, 0.045) 1px, transparent 1px),
+    radial-gradient(120% 90% at 30% 20%, #ffffff 0%, #eaf2ed 78%);
+  background-size: 44px 44px, 44px 44px, auto;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.reactor-stage.dragging { cursor: grabbing; }
+.reactor-canvas,
+.reactor-callouts { position: absolute; inset: 0; }
+.reactor-canvas canvas { display: block; width: 100%; height: 100%; }
+.reactor-callouts { pointer-events: none; }
+
+/* A label sits above or below its part, joined to it by a short vertical
+   leader. Above, the name runs to the left of the number; below, to the
+   right. Either way the text runs away from the tilted reactor. */
+.callout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  opacity: 0;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+.callout.below { flex-direction: column-reverse; align-items: flex-start; }
+.callout::after {
+  content: "";
+  width: 1.5px;
+  height: 22px;
+  margin: 3px 10.25px;
+  background: rgba(11, 18, 13, 0.4);
+}
+.callout .tag { display: flex; flex-direction: row-reverse; align-items: center; gap: 8px; }
+.callout.below .tag { flex-direction: row; }
+.callout i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--green-dark);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1.5px var(--green);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.callout.is-active i { background: var(--green); color: #fff; }
+.callout.is-active span { color: var(--green-dark); }
+.reactor-stage.compact .callout .name { display: none; }
+.reactor-stage.compact .callout::after { height: 8px; }
+
+/* axial zone control: a tag over each coil and a live power bar per zone */
+.zone-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #a24d1c;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 0 0 1px rgba(196, 98, 42, 0.35);
+  white-space: nowrap;
+  will-change: transform;
+}
+.zone-panel {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 14px 11px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+.reactor-stage:not(.ready) .zone-panel { visibility: hidden; }
+.zone-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.zone-bars { display: flex; align-items: flex-end; gap: 12px; }
+.zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #a24d1c;
+}
+.zone-bar {
+  width: 18px;
+  height: 42px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: rgba(196, 98, 42, 0.14);
+}
+.zone-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #d2551c;
+  transform: scaleY(0.6);
+  transform-origin: bottom;
+}
+.zone-caption { font-size: 11px; color: #7d8c83; }
+/* narrow stage: a smaller panel, so it stays clear of the reactor */
+.reactor-stage.compact .zone-panel { left: 10px; top: 10px; gap: 7px; padding: 9px 11px 8px; border-radius: 12px; }
+.reactor-stage.compact .zone-title { font-size: 11.5px; }
+.reactor-stage.compact .zone-bars { gap: 9px; }
+.reactor-stage.compact .zone-bar { width: 14px; height: 28px; border-radius: 4px; }
+.reactor-stage.compact .zone-caption { display: none; }
+.reactor-stage.compact .zone-tag { font-size: 9.5px; padding: 1px 5px; }
+
+.reactor-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 24px;
+  text-align: center;
+  color: #7d8c83;
+  font-size: 14.5px;
+}
+.reactor-stage.ready .reactor-status { display: none; }
+/* bottom right: the corner the tilted reactor leaves empty */
+.reactor-ui {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 14px;
+}
+.reactor-toggle {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+.reactor-toggle:hover { border-color: var(--green); color: var(--green-dark); }
+.reactor-hint { font-size: 12.5px; color: #7d8c83; }
+.reactor-stage:not(.ready) .reactor-ui { visibility: hidden; }
+
+.parts-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.part {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 16px 16px 18px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.part:hover,
+.part:focus-visible,
+.part.is-active {
+  background: var(--mist);
+  border-color: rgba(22, 158, 67, 0.3);
+  outline: none;
+}
+.part .n {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--green-dark);
+  background: rgba(22, 158, 67, 0.12);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.part:hover .n,
+.part.is-active .n { background: var(--green); color: #fff; }
+.part strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.part .d { display: block; font-size: 14.5px; line-height: 1.5; }
+.parts-note {
+  margin-top: 16px;
+  padding: 14px 18px;
+  font-size: 14.5px;
+  background: var(--mist);
+  border-left: 3px solid var(--green);
+  border-radius: 0 12px 12px 0;
+}
+.model-note { margin-top: 12px; font-size: 12.5px; color: #7d8c83; }
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 72px;
+}
+.pillar {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  background: var(--white);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.pillar:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-soft);
+  border-color: rgba(22, 158, 67, 0.35);
+}
+.pillar .icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: rgba(22, 158, 67, 0.1);
+  color: var(--green-dark);
+  margin-bottom: 20px;
+}
+.pillar h3 { font-size: 21px; margin-bottom: 10px; }
+.pillar p { font-size: 15.5px; }
+
+.proof {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 22px;
+}
+.proof-card { border-radius: var(--radius); padding: 36px 34px; }
+.proof-card.now { background: var(--mist); }
+.proof-card.target {
+  background:
+    radial-gradient(520px 320px at 100% 0%, rgba(22, 158, 67, 0.3), transparent 65%),
+    var(--deep);
+}
+.proof-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+  margin-bottom: 26px;
+}
+.proof-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 20px;
+}
+.proof-stat .v {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(30px, 3.2vw, 42px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.proof-stat .l { margin-top: 7px; font-size: 14.5px; }
+.proof-card.target .proof-label { color: var(--mint); }
+.proof-card.target .proof-stat .v { color: #fff; }
+.proof-card.target .proof-stat .l { color: rgba(255, 255, 255, 0.74); }
+
+/* ============================================================
    APPLICATIONS
    ============================================================ */
 .apps { background: var(--mist); }
@@ -931,6 +1252,11 @@ section { padding: 120px 0; scroll-margin-top: 50px; }
   .news-photo.is-logo { min-height: 180px; padding: 30px; }
   .contact-inner { grid-template-columns: 1fr; gap: 36px; }
   .sub-head { margin-top: 64px; }
+  .reactor-stage { height: clamp(400px, 58vh, 520px); }
+  .parts-list { grid-template-columns: 1fr 1fr; }
+  .part { flex-direction: row; gap: 14px; }
+  .pillars, .proof { grid-template-columns: 1fr; }
+  .pillars { margin-top: 56px; }
 }
 
 /* short viewports: tighten the hero so the wave stays on screen */
@@ -940,8 +1266,8 @@ section { padding: 120px 0; scroll-margin-top: 50px; }
   .hero-sub { margin-bottom: 26px; }
 }
 
-@media (max-width: 760px) {
-  .announce { font-size: 14px; padding: 10px 14px; }
+/* the menu collapses a little earlier than the rest of the mobile layout */
+@media (max-width: 940px) {
   .nav-toggle { display: block; }
   .nav-links {
     position: absolute;
@@ -962,7 +1288,10 @@ section { padding: 120px 0; scroll-margin-top: 50px; }
   .nav-links a { display: block; padding: 13px 0; font-size: 16px; }
   .nav-links a:not(.btn)::after { display: none; }
   .nav-links .btn { margin-top: 10px; text-align: center; justify-content: center; }
+}
 
+@media (max-width: 760px) {
+  .announce { font-size: 14px; padding: 10px 14px; }
   .hero { padding-top: 160px; }
   .hero-sub { margin-bottom: 30px; }
   .apps-grid { grid-template-columns: 1fr; }
@@ -971,4 +1300,6 @@ section { padding: 120px 0; scroll-margin-top: 50px; }
   .contact-form { padding: 26px 22px; }
   .news-body { padding: 30px 26px; }
   .page-hero { padding: 190px 0 70px; }
+  .reactor-stage { height: clamp(400px, 62vh, 520px); }
+  .parts-list { grid-template-columns: 1fr; }
 }
