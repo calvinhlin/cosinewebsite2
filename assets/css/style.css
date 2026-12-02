@@ -540,11 +540,7 @@ section { padding: 120px 0; scroll-margin-top: 50px; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
-  background:
-    linear-gradient(rgba(6, 48, 28, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(6, 48, 28, 0.045) 1px, transparent 1px),
-    radial-gradient(120% 90% at 30% 20%, #ffffff 0%, #eaf2ed 78%);
-  background-size: 44px 44px, 44px 44px, auto;
+  background: var(--white);
   cursor: grab;
   touch-action: pan-y;
   -webkit-user-select: none;
